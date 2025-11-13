@@ -1,0 +1,697 @@
+/* ================================================
+   APEX QUANTUM ULTRA - Professional Design System
+   Version: 1.0
+   Based on: Bloomberg Terminal Design Principles
+   ================================================ */
+
+/* ================================================
+   ROOT VARIABLES
+   ================================================ */
+
+:root {
+  /* Primary Colors - Grayscale Foundation */
+  --color-black: #0D0D0D;
+  --color-surface: #1A1D23;
+  --color-surface-alt: #21262D;
+  --color-border: #2D3139;
+  --color-border-hover: #3A3F48;
+  --color-border-focus: #4A4F58;
+  
+  /* Text Colors */
+  --text-primary: #FFFFFF;
+  --text-secondary: #8B949E;
+  --text-muted: #6A737D;
+  --text-inverse: #0D0D0D;
+  
+  /* Semantic Colors - Data States Only */
+  --color-positive: #2E865F;
+  --color-negative: #D32F2F;
+  --color-warning: #FF9500;
+  --color-info: #2196F3;
+  --color-accent: #FF9500;
+  
+  /* Typography */
+  --font-mono: 'IBM Plex Mono', 'Consolas', 'SF Mono', 'Monaco', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica', sans-serif;
+  
+  /* Font Sizes */
+  --text-9: 9px;
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-24: 24px;
+  
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  
+  /* Panel Sizes */
+  --panel-xs: 240px;
+  --panel-sm: 320px;
+  --panel-md: 480px;
+  --panel-lg: 640px;
+  --panel-xl: 960px;
+  
+  /* Density */
+  --row-height: 20px;
+  --padding-dense: 2px;
+  --padding-normal: 4px;
+  --gap-dense: 1px;
+  --gap-normal: 2px;
+  
+  /* Z-index Scale */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-tooltip: 600;
+  --z-notification: 700;
+  --z-max: 9999;
+}
+
+/* ================================================
+   RESET & BASE
+   ================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  line-height: 1.2;
+  color: var(--text-primary);
+  background: var(--color-black);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================================
+   TYPOGRAPHY
+   ================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.heading-1 { font-size: var(--text-24); }
+.heading-2 { font-size: var(--text-20); }
+.heading-3 { font-size: var(--text-16); }
+.heading-4 { font-size: var(--text-14); }
+.heading-5 { font-size: var(--text-12); }
+.heading-6 { font-size: var(--text-11); }
+
+.text-xs { font-size: var(--text-9); }
+.text-sm { font-size: var(--text-10); }
+.text-base { font-size: var(--text-11); }
+.text-lg { font-size: var(--text-12); }
+.text-xl { font-size: var(--text-14); }
+.text-2xl { font-size: var(--text-16); }
+.text-3xl { font-size: var(--text-20); }
+.text-4xl { font-size: var(--text-24); }
+
+.font-normal { font-weight: 400; }
+.font-bold { font-weight: 700; }
+
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+.monospace { font-family: var(--font-mono); }
+.sans-serif { font-family: var(--font-sans); }
+
+/* Number formatting */
+.number {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-family: var(--font-mono);
+}
+
+/* ================================================
+   COLORS
+   ================================================ */
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-inverse { color: var(--text-inverse); }
+
+.text-positive { color: var(--color-positive); }
+.text-negative { color: var(--color-negative); }
+.text-warning { color: var(--color-warning); }
+.text-info { color: var(--color-info); }
+.text-accent { color: var(--color-accent); }
+
+.bg-black { background-color: var(--color-black); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-surface-alt { background-color: var(--color-surface-alt); }
+
+.bg-positive { background-color: var(--color-positive); }
+.bg-negative { background-color: var(--color-negative); }
+.bg-warning { background-color: var(--color-warning); }
+.bg-info { background-color: var(--color-info); }
+.bg-accent { background-color: var(--color-accent); }
+
+/* ================================================
+   LAYOUT
+   ================================================ */
+
+.container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap-dense);
+}
+
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+.grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+.flex { display: flex; }
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-nowrap { flex-wrap: nowrap; }
+
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+
+.justify-start { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+
+.flex-1 { flex: 1 1 0%; }
+.flex-auto { flex: 1 1 auto; }
+.flex-none { flex: none; }
+
+/* ================================================
+   SPACING
+   ================================================ */
+
+.p-0 { padding: 0; }
+.p-1 { padding: var(--space-1); }
+.p-2 { padding: var(--space-2); }
+.p-3 { padding: var(--space-3); }
+.p-4 { padding: var(--space-4); }
+.p-5 { padding: var(--space-5); }
+.p-6 { padding: var(--space-6); }
+
+.px-0 { padding-left: 0; padding-right: 0; }
+.px-1 { padding-left: var(--space-1); padding-right: var(--space-1); }
+.px-2 { padding-left: var(--space-2); padding-right: var(--space-2); }
+.px-3 { padding-left: var(--space-3); padding-right: var(--space-3); }
+.px-4 { padding-left: var(--space-4); padding-right: var(--space-4); }
+
+.py-0 { padding-top: 0; padding-bottom: 0; }
+.py-1 { padding-top: var(--space-1); padding-bottom: var(--space-1); }
+.py-2 { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.py-3 { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.py-4 { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+
+.m-0 { margin: 0; }
+.m-1 { margin: var(--space-1); }
+.m-2 { margin: var(--space-2); }
+.m-3 { margin: var(--space-3); }
+.m-4 { margin: var(--space-4); }
+
+.gap-0 { gap: 0; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+
+/* ================================================
+   BORDERS
+   ================================================ */
+
+.border {
+  border: 1px solid var(--color-border);
+}
+
+.border-t { border-top: 1px solid var(--color-border); }
+.border-r { border-right: 1px solid var(--color-border); }
+.border-b { border-bottom: 1px solid var(--color-border); }
+.border-l { border-left: 1px solid var(--color-border); }
+
+.border-0 { border: 0; }
+.border-2 { border-width: 2px; }
+
+.border-positive { border-color: var(--color-positive); }
+.border-negative { border-color: var(--color-negative); }
+.border-warning { border-color: var(--color-warning); }
+.border-info { border-color: var(--color-info); }
+.border-accent { border-color: var(--color-accent); }
+
+/* ================================================
+   COMPONENTS - BUTTONS
+   ================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-10);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.1s;
+  background: none;
+  color: inherit;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn:focus {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--text-inverse);
+  border-color: var(--color-accent);
+}
+
+.btn-secondary {
+  background: var(--color-surface);
+  color: var(--text-secondary);
+  border-color: var(--color-border);
+}
+
+.btn-positive {
+  background: var(--color-positive);
+  color: var(--text-inverse);
+  border-color: var(--color-positive);
+}
+
+.btn-negative {
+  background: var(--color-negative);
+  color: var(--text-inverse);
+  border-color: var(--color-negative);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+.btn-sm {
+  padding: var(--padding-dense) var(--space-1);
+  font-size: var(--text-9);
+}
+
+.btn-lg {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-12);
+}
+
+/* ================================================
+   COMPONENTS - FORMS
+   ================================================ */
+
+.input,
+.select,
+.textarea {
+  display: block;
+  width: 100%;
+  padding: var(--padding-dense) var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-11);
+  color: var(--text-primary);
+  background: var(--color-black);
+  border: 1px solid var(--color-border);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input-sm {
+  padding: 0 var(--padding-dense);
+  font-size: var(--text-10);
+  height: var(--row-height);
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF9500' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right var(--space-1) center;
+  background-size: var(--text-12);
+  padding-right: var(--space-5);
+}
+
+.checkbox,
+.radio {
+  width: var(--text-12);
+  height: var(--text-12);
+  margin: 0;
+  vertical-align: middle;
+}
+
+.label {
+  display: inline-block;
+  font-size: var(--text-10);
+  color: var(--text-secondary);
+  margin-bottom: var(--padding-dense);
+  text-transform: uppercase;
+}
+
+/* ================================================
+   COMPONENTS - TABLES
+   ================================================ */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-10);
+}
+
+.table th,
+.table td {
+  padding: var(--padding-dense) var(--space-1);
+  text-align: left;
+  border-bottom: 1px solid var(--color-surface-alt);
+}
+
+.table th {
+  color: var(--text-secondary);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--text-9);
+  border-bottom-color: var(--color-border);
+}
+
+.table tbody tr:hover {
+  background: var(--color-black);
+}
+
+.table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table-dense th,
+.table-dense td {
+  padding: 1px var(--padding-dense);
+  font-size: var(--text-9);
+}
+
+.table-fixed {
+  table-layout: fixed;
+}
+
+/* ================================================
+   COMPONENTS - PANELS
+   ================================================ */
+
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: var(--space-2);
+}
+
+.panel-header {
+  font-size: var(--text-10);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel-body {
+  padding: var(--space-1) 0;
+}
+
+.panel-footer {
+  padding-top: var(--space-1);
+  margin-top: var(--space-1);
+  border-top: 1px solid var(--color-border);
+}
+
+.panel-dark {
+  background: var(--color-black);
+}
+
+.panel-bordered {
+  border-width: 2px;
+}
+
+/* ================================================
+   COMPONENTS - BADGES
+   ================================================ */
+
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  font-size: var(--text-9);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-inverse);
+}
+
+.badge-positive {
+  background: var(--color-positive);
+}
+
+.badge-negative {
+  background: var(--color-negative);
+}
+
+.badge-warning {
+  background: var(--color-warning);
+  color: var(--text-inverse);
+}
+
+.badge-info {
+  background: var(--color-info);
+}
+
+.badge-neutral {
+  background: var(--color-border-hover);
+}
+
+/* ================================================
+   COMPONENTS - INDICATORS
+   ================================================ */
+
+.indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: var(--space-1);
+}
+
+.indicator-positive {
+  background: var(--color-positive);
+}
+
+.indicator-negative {
+  background: var(--color-negative);
+}
+
+.indicator-warning {
+  background: var(--color-warning);
+}
+
+.indicator-pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ================================================
+   UTILITIES - DISPLAY
+   ================================================ */
+
+.block { display: block; }
+.inline { display: inline; }
+.inline-block { display: inline-block; }
+.hidden { display: none; }
+
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+
+.opacity-0 { opacity: 0; }
+.opacity-50 { opacity: 0.5; }
+.opacity-100 { opacity: 1; }
+
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.overflow-scroll { overflow: scroll; }
+.overflow-x-auto { overflow-x: auto; overflow-y: hidden; }
+.overflow-y-auto { overflow-x: hidden; overflow-y: auto; }
+
+/* ================================================
+   UTILITIES - POSITIONING
+   ================================================ */
+
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+
+.top-0 { top: 0; }
+.right-0 { right: 0; }
+.bottom-0 { bottom: 0; }
+.left-0 { left: 0; }
+
+.z-0 { z-index: var(--z-base); }
+.z-10 { z-index: var(--z-dropdown); }
+.z-20 { z-index: var(--z-sticky); }
+.z-30 { z-index: var(--z-overlay); }
+.z-40 { z-index: var(--z-modal); }
+.z-50 { z-index: var(--z-popover); }
+.z-max { z-index: var(--z-max); }
+
+/* ================================================
+   UTILITIES - SIZING
+   ================================================ */
+
+.w-full { width: 100%; }
+.w-auto { width: auto; }
+.h-full { height: 100%; }
+.h-auto { height: auto; }
+
+.min-w-0 { min-width: 0; }
+.max-w-full { max-width: 100%; }
+
+.h-screen { height: 100vh; }
+.w-screen { width: 100vw; }
+
+/* ================================================
+   SCROLLBARS
+   ================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border: 1px solid var(--color-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-focus);
+}
+
+/* ================================================
+   FOCUS STATES
+   ================================================ */
+
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+/* ================================================
+   PRINT STYLES
+   ================================================ */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print {
+    display: none;
+  }
+}
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .container {
+    max-width: 1920px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .container {
+    max-width: 2560px;
+  }
+}
+
+@media (min-width: 3840px) {
+  .container {
+    max-width: 3840px;
+  }
+}

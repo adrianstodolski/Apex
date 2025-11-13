@@ -1,0 +1,76 @@
+# Core
+fastapi==0.104.1
+uvicorn==0.24.0
+pydantic==2.5.0
+python-dotenv==1.0.0
+
+# Database
+sqlalchemy==2.0.23
+# psycopg2-binary==2.9.9  # Requires PostgreSQL dev libraries
+# asyncpg==0.29.0  # Not compatible with Python 3.13 yet
+redis==5.0.1
+motor==3.3.2
+
+# Web3 & Blockchain
+web3==6.11.3
+eth-account==0.10.0
+
+# Exchange APIs
+ccxt==4.1.22
+
+# Machine Learning
+torch>=2.6.0  # Updated for Python 3.13 support
+numpy>=1.24.3
+pandas>=2.1.3
+scikit-learn>=1.3.2
+xgboost>=2.0.2
+lightgbm>=4.1.0
+transformers>=4.35.2
+torch-geometric>=2.4.0
+
+# Technical Analysis
+ta==0.11.0
+# ta-lib==0.4.28  # Requires system library, skipping for now
+
+# Data Processing
+# scipy==1.11.4  # Large package, install separately if needed
+# statsmodels==0.14.0  # Depends on scipy
+networkx==3.2.1
+
+# Visualization
+plotly==5.18.0
+matplotlib==3.8.2
+seaborn==0.13.0
+
+# Async
+aiohttp==3.9.1
+aioredis==2.0.1
+asyncpg==0.29.0
+websockets==12.0
+
+# Social Media
+tweepy==4.14.0
+praw==7.7.1
+
+# Utilities
+httpx==0.25.2
+beautifulsoup4==4.12.2
+selenium==4.15.2
+apscheduler==3.10.4
+celery==5.3.4
+python-telegram-bot==20.7
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+
+# Monitoring
+prometheus-client==0.19.0
+sentry-sdk==1.38.0
+
+# Development
+black==23.12.0
+flake8==6.1.0
+mypy==1.7.1
+pre-commit==3.6.0

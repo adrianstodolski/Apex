@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background-primary text-text-primary antialiased;
+    background: linear-gradient(135deg, #0A0B0D 0%, #141518 50%, #0A0B0D 100%);
+    background-attachment: fixed;
+  }
+
+  /* Epic animated gradient background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(183, 148, 246, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(107, 138, 255, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba(52, 211, 153, 0.05) 0%, transparent 50%);
+    animation: gradientShift 15s ease infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+  }
+
+  /* Ensure content is above background */
+  #__next {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@layer components {
+  /* Glass morphism card */
+  .card {
+    @apply bg-background-secondary/60 backdrop-blur-xl backdrop-saturate-150 rounded-2xl p-6 border border-white/10;
+    background: rgba(20, 21, 24, 0.6);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .card-hover {
+    @apply hover:border-accent-purple/40 hover:shadow-lg hover:shadow-accent-purple/20 transition-all duration-300 cursor-pointer hover:-translate-y-1;
+  }
+
+  /* Epic gradient buttons */
+  .btn-primary {
+    @apply text-white px-6 py-3 rounded-xl font-medium transition-all duration-300;
+    background: linear-gradient(135deg, #B794F6 0%, #6B8AFF 100%);
+    box-shadow: 0 4px 15px 0 rgba(183, 148, 246, 0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 20px 0 rgba(183, 148, 246, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    @apply bg-background-tertiary/60 backdrop-blur-lg hover:bg-background-tertiary/80 text-text-primary px-6 py-3 rounded-xl font-medium transition-all duration-300 border border-white/10;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(183, 148, 246, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .badge-positive {
+    @apply bg-accent-green/20 text-accent-green px-3 py-1 rounded-lg text-sm font-medium backdrop-blur-sm border border-accent-green/30;
+  }
+
+  .badge-negative {
+    @apply bg-accent-red/20 text-accent-red px-3 py-1 rounded-lg text-sm font-medium backdrop-blur-sm border border-accent-red/30;
+  }
+
+  .input-field {
+    @apply bg-background-tertiary/60 backdrop-blur-lg border border-white/10 focus:border-accent-purple/50 rounded-xl px-4 py-3 text-text-primary placeholder:text-text-tertiary outline-none transition-all duration-300;
+  }
+
+  .input-field:focus {
+    box-shadow: 0 0 0 3px rgba(183, 148, 246, 0.1);
+  }
+
+  /* Glow effect */
+  .glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 5px rgba(183, 148, 246, 0.2), 0 0 10px rgba(183, 148, 246, 0.2);
+    }
+    to {
+      box-shadow: 0 0 10px rgba(183, 148, 246, 0.4), 0 0 20px rgba(183, 148, 246, 0.3);
+    }
+  }
+
+  /* Shimmer effect */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141518;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E1F24;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2A2B30;
+}
+
+/* Smooth animations */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}

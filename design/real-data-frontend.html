@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX QUANTUM ULTRA - Real Data Trading Terminal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        body {
+            background: #0D0D0D;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: #1A1D23;
+            padding: 12px 20px;
+            border-bottom: 1px solid #2D3139;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 16px;
+            color: #FF9500;
+            font-weight: 700;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 12px;
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: #1A1D23;
+            border: 1px solid #2D3139;
+            padding: 16px;
+            border-radius: 2px;
+        }
+
+        .panel h2 {
+            font-size: 11px;
+            color: #8B949E;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .price-display {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        .price-positive { color: #2E865F; }
+        .price-negative { color: #D32F2F; }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        .data-table th {
+            text-align: left;
+            color: #8B949E;
+            font-weight: 400;
+            padding: 4px;
+            border-bottom: 1px solid #2D3139;
+        }
+
+        .data-table td {
+            padding: 4px;
+            border-bottom: 1px solid #21262D;
+        }
+
+        .data-table tr:hover {
+            background: #21262D;
+        }
+
+        .loading {
+            color: #8B949E;
+            font-size: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .error {
+            color: #D32F2F;
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        .stat {
+            margin: 8px 0;
+            font-size: 11px;
+        }
+
+        .stat-label {
+            color: #8B949E;
+            display: inline-block;
+            width: 140px;
+        }
+
+        .stat-value {
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .sentiment {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 2px;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .sentiment-bullish { background: #2E865F; color: #FFF; }
+        .sentiment-bearish { background: #D32F2F; color: #FFF; }
+        .sentiment-neutral { background: #6A737D; color: #FFF; }
+
+        .news-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #21262D;
+            font-size: 10px;
+        }
+
+        .news-title {
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .news-meta {
+            color: #8B949E;
+            font-size: 9px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>APEX QUANTUM ULTRA - REAL DATA TERMINAL</h1>
+        <div id="status" style="font-size: 10px; color: #2E865F;">🟢 CONNECTED</div>
+    </div>
+
+    <div class="container">
+        <!-- Market Prices -->
+        <div class="panel">
+            <h2>MARKET PRICES (REAL-TIME)</h2>
+            <div id="prices">
+                <div class="loading">Loading real prices from MEXC...</div>
+            </div>
+        </div>
+
+        <!-- Sentiment Analysis -->
+        <div class="panel">
+            <h2>SENTIMENT ANALYSIS (BTC)</h2>
+            <div id="sentiment">
+                <div class="loading">Loading sentiment data...</div>
+            </div>
+        </div>
+
+        <!-- ML Predictions -->
+        <div class="panel">
+            <h2>ML PRICE PREDICTIONS (BTC)</h2>
+            <div id="predictions">
+                <div class="loading">Loading ML predictions...</div>
+            </div>
+        </div>
+
+        <!-- Technical Indicators -->
+        <div class="panel">
+            <h2>TECHNICAL INDICATORS (BTC)</h2>
+            <div id="indicators">
+                <div class="loading">Calculating indicators...</div>
+            </div>
+        </div>
+
+        <!-- Patterns -->
+        <div class="panel">
+            <h2>DETECTED PATTERNS (BTC)</h2>
+            <div id="patterns">
+                <div class="loading">Analyzing patterns...</div>
+            </div>
+        </div>
+
+        <!-- Trend Analysis -->
+        <div class="panel">
+            <h2>TREND ANALYSIS (BTC)</h2>
+            <div id="trend">
+                <div class="loading">Analyzing trend...</div>
+            </div>
+        </div>
+
+        <!-- News Feed -->
+        <div class="panel full-width">
+            <h2>CRYPTO NEWS FEED (REAL-TIME)</h2>
+            <div id="news">
+                <div class="loading">Loading news...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000';
+
+        // Fetch market prices
+        async function fetchPrices() {
+            try {
+                const response = await fetch(`${API_BASE}/api/v1/market/prices`);
+                const data = await response.json();
+
+                let html = '<table class="data-table"><thead><tr><th>SYMBOL</th><th>PRICE</th><th>CHANGE 24H</th><th>VOLUME</th></tr></thead><tbody>';
+
+                for (const [symbol, info] of Object.entries(data.prices)) {
+                    const changeClass = info.change_24h >= 0 ? 'price-positive' : 'price-negative';
+                    const changeSymbol = info.change_24h >= 0 ? '▲' : '▼';
+                    html += `
+                        <tr>
+                            <td style="color: #FF9500; font-weight: 700;">${symbol}</td>
+                            <td>${info.price.toLocaleString()}</td>
+                            <td class="${changeClass}">${changeSymbol} ${Math.abs(info.change_24h).toFixed(2)}%</td>
+                            <td>${info.volume.toLocaleString()}</td>
+                        </tr>
+                    `;
+                }
+
+                html += '</tbody></table>';
+                document.getElementById('prices').innerHTML = html;
+            } catch (error) {
+                document.getElementById('prices').innerHTML = `<div class="error">Error loading prices: ${error.message}</div>`;
+            }
+        }
+
+        // Fetch sentiment analysis
+        async function fetchSentiment() {
+            try {
+                const response = await fetch(`${API_BASE}/api/v1/sentiment/BTC`);
+                const data = await response.json();
+
+                const sentimentClass = data.overall_sentiment === 'BULLISH' ? 'sentiment-bullish' :
+                                      data.overall_sentiment === 'BEARISH' ? 'sentiment-bearish' : 'sentiment-neutral';
+
+                let html = `
+                    <div class="stat">
+                        <span class="stat-label">Overall Sentiment:</span>
+                        <span class="sentiment ${sentimentClass}">${data.overall_sentiment}</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Confidence:</span>
+                        <span class="stat-value">${(data.confidence * 100).toFixed(1)}%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Twitter Tweets:</span>
+                        <span class="stat-value">${data.sources.twitter.tweets_analyzed.toLocaleString()}</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Reddit Posts:</span>
+                        <span class="stat-value">${data.sources.reddit.posts_analyzed.toLocaleString()}</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">News Articles:</span>
+                        <span class="stat-value">${data.sources.news.articles_count}</span>
+                    </div>
+                `;
+
+                document.getElementById('sentiment').innerHTML = html;
+            } catch (error) {
+                document.getElementById('sentiment').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Fetch ML predictions
+        async function fetchPredictions() {
+            try {
+                const response = await fetch(`${API_BASE}/api/v1/ml/predict/BTC?timeframe=1h&limit=200`);
+                const data = await response.json();
+
+                let html = `
+                    <div class="stat">
+                        <span class="stat-label">Current Price:</span>
+                        <span class="stat-value">$${data.current_price.toLocaleString()}</span>
+                    </div>
+                `;
+
+                for (const [period, pred] of Object.entries(data.predictions)) {
+                    const changeClass = pred.change_percent >= 0 ? 'price-positive' : 'price-negative';
+                    html += `
+                        <div class="stat">
+                            <span class="stat-label">${period} Prediction:</span>
+                            <span class="stat-value">$${pred.predicted_price.toLocaleString()}</span>
+                            <span class="${changeClass}"> (${pred.change_percent >= 0 ? '+' : ''}${pred.change_percent}%)</span>
+                        </div>
+                    `;
+                }
+
+                document.getElementById('predictions').innerHTML = html;
+            } catch (error) {
+                document.getElementById('predictions').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Fetch indicators
+        async function fetchIndicators() {
+            try {
+                const response = await fetch(`${API_BASE}/api/v1/indicators/BTC?timeframe=1h&limit=200`);
+                const data = await response.json();
+
+                let html = `
+                    <div class="stat">
+                        <span class="stat-label">RSI(14):</span>
+                        <span class="stat-value">${data.indicators.rsi.value.toFixed(2)}</span>
+                        <span class="sentiment sentiment-${data.indicators.rsi.signal.toLowerCase()}">${data.indicators.rsi.signal}</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">MACD:</span>
+                        <span class="stat-value">${data.indicators.macd.macd.toFixed(2)}</span>
+                        <span class="sentiment sentiment-${data.indicators.macd.trend.toLowerCase()}">${data.indicators.macd.trend}</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">EMA(50):</span>
+                        <span class="stat-value">$${data.indicators.ema_50.toLocaleString()}</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">SMA(200):</span>
+                        <span class="stat-value">$${data.indicators.sma_200.toLocaleString()}</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Overall Signal:</span>
+                        <span class="sentiment sentiment-${data.signals.overall.toLowerCase()}">${data.signals.overall}</span>
+                    </div>
+                `;
+
+                document.getElementById('indicators').innerHTML = html;
+            } catch (error) {
+                document.getElementById('indicators').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Fetch patterns
+        async function fetchPatterns() {
+            try {
+                const response = await fetch(`${API_BASE}/api/v1/ml/patterns/BTC?timeframe=1h&limit=200`);
+                const data = await response.json();
+
+                if (data.patterns && data.patterns.length > 0) {
+                    let html = '';
+                    data.patterns.forEach(pattern => {
+                        html += `
+                            <div class="stat">
+                                <span class="stat-label">${pattern.pattern}:</span>
+                                <span class="sentiment sentiment-${pattern.signal.toLowerCase()}">${pattern.signal}</span>
+                                <span class="stat-value"> ${(pattern.confidence * 100).toFixed(0)}%</span>
+                            </div>
+                        `;
+                    });
+                    document.getElementById('patterns').innerHTML = html;
+                } else {
+                    document.getElementById('patterns').innerHTML = '<div class="stat"><span class="stat-label">No patterns detected</span></div>';
+                }
+            } catch (error) {
+                document.getElementById('patterns').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Fetch trend
+        async function fetchTrend() {
+            try {
+                const response = await fetch(`${API_BASE}/api/v1/ml/trend/BTC?timeframe=1h&limit=200`);
+                const data = await response.json();
+
+                const trendClass = data.trend.includes('UP') ? 'price-positive' :
+                                  data.trend.includes('DOWN') ? 'price-negative' : 'sentiment-neutral';
+
+                let html = `
+                    <div class="stat">
+                        <span class="stat-label">Trend:</span>
+                        <span class="stat-value ${trendClass}">${data.trend}</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Strength:</span>
+                        <span class="stat-value">${(data.strength * 100).toFixed(1)}%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Duration:</span>
+                        <span class="stat-value">${data.duration_periods} periods</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Reliability:</span>
+                        <span class="stat-value">${(data.reliability * 100).toFixed(1)}%</span>
+                    </div>
+                `;
+
+                document.getElementById('trend').innerHTML = html;
+            } catch (error) {
+                document.getElementById('trend').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Fetch news
+        async function fetchNews() {
+            try {
+                const response = await fetch(`${API_BASE}/api/v1/news/BTC?limit=5`);
+                const data = await response.json();
+
+                let html = '';
+                data.news.forEach(article => {
+                    const sentimentClass = article.sentiment.label === 'BULLISH' ? 'sentiment-bullish' :
+                                          article.sentiment.label === 'BEARISH' ? 'sentiment-bearish' : 'sentiment-neutral';
+
+                    html += `
+                        <div class="news-item">
+                            <div class="news-title">${article.title}</div>
+                            <div class="news-meta">
+                                ${article.source} -
+                                <span class="sentiment ${sentimentClass}">${article.sentiment.label}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('news').innerHTML = html;
+            } catch (error) {
+                document.getElementById('news').innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Initialize - fetch all data
+        function init() {
+            fetchPrices();
+            fetchSentiment();
+            fetchPredictions();
+            fetchIndicators();
+            fetchPatterns();
+            fetchTrend();
+            fetchNews();
+
+            // Refresh every 10 seconds
+            setInterval(() => {
+                fetchPrices();
+                fetchSentiment();
+                fetchNews();
+            }, 10000);
+
+            // Refresh predictions/indicators less frequently (every 60 seconds)
+            setInterval(() => {
+                fetchPredictions();
+                fetchIndicators();
+                fetchPatterns();
+                fetchTrend();
+            }, 60000);
+        }
+
+        // Start when page loads
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
